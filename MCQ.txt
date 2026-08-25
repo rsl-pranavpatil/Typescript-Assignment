@@ -1,0 +1,110 @@
+TypeScript MCQ Answers
+
+Question 1:
+What is the compile-time type of value?
+
+const arr = [1, "two", 3] as const;
+const value = arr[1];
+
+A. string
+B. "two"
+C. string | number
+D. 1 | "two" | 3
+
+Correct Answer = B. two
+
+
+Question 2:
+Given the following, what error (if any) occurs, and why?
+
+interface A { x: number; y?: number; }
+class C implements A {
+    x = 0;
+}
+const c = new C();
+c.y = 10;
+
+A. No error - optional interface properties are automatically added to any implementing class
+B. Error: Property 'y' does not exist on type 'C, implementing an interface with an optional
+property doesn't create that property on the class itself
+C. Error: Class 'C' incorrectly implements interface 'A' - missing property y
+D. No error, but c.y will be undefined at runtime since it was never declared
+
+Correct Answer: B. Error: Property 'y' does not exist on type 'C'
+   Reason: An interface's optional property does not automatically create a field on the implementing class. The class must declare `y?: number;` itself before `c.y = 10` is allowed.
+
+
+
+Question 3:
+3. What does the following code print, and why?
+
+enum Status {
+    Active = "ACTIVE",
+    Inactive = "INACTIVE",
+}
+enum Level {
+    Active = "ACTIVE",
+    Low = "LOW",
+}
+function check(s: Status) {
+    return s;
+}
+check(Level.Active);
+
+A. Compiles and prints "ACTIVE", TypeScript enums are compared structurally, like objects
+B. Compile-time error, string enum members are nominally typed, so Level.Active isn't assignable to
+Status despite identical string values
+C. Compiles fine only because both enums happen to share the exact same member names
+D. Runtime error, two enums cannot declare the same string value across a project
+
+Correct Answer B. Compile-time error
+Reason: TypeScript enums are nominally typed. Even though both enums have a member named `Active` with the same string value, `Level.Active` is not assignable to `Status`.
+
+
+Question 4.
+4. What is the type of A["id"] in the following code?
+
+type A = { id: number } & { id: string };
+
+A. number | string
+B. string
+C. never
+D. Compile-time error at the type declaration itself
+
+Correct Answer:  C. never
+   
+
+Question 5:
+TypeScript
+5. What is the inferred return type of getArea below, and what compiler issue exists?
+
+type Shape =
+| { kind: "circle"; radius: number }
+| { kind: "square"; side: number }
+| { kind: "triangle"; base: number; height: number };
+
+function getArea(shape: Shape): number {
+    switch (shape.kind) {
+    case "circle":
+        return Math.PI * shape.radius ** 2;
+    case "square":
+        return shape.side ** 2;
+    }
+}
+
+A. number, no issue, since switch statements exhaustively narrow discriminated unions by default
+B. Compile-time error, not all code paths return a value; the triangle case is unhandled and there's no
+default/never-based exhaustiveness check
+C. number | undefined, TypeScript silently allows the missing case and treats the fallthrough as
+undefined
+D. No issue, since shape.kind for triangle is automatically narrowed to never by the compiler
+
+Correct Answer - B. Compile-time error, not all code paths return a value
+Reason: The `triangle` branch is not handled. TypeScript does not automatically treat the missing case as exhaustive unless you add a `default` or a `never`-based exhaustiveness check.
+
+Summary of correct answers:
+1. B
+2. B
+3. B
+4. C
+5. B
